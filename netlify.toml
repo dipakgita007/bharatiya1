@@ -1,0 +1,16 @@
+[build]
+  command = "bun run build"
+  publish = "dist"
+
+[build.environment]
+  NITRO_PRESET = "netlify"
+  NODE_VERSION = "22"
+
+# Nitro generates Netlify function routing; no SPA catch-all is needed.
+
+# Keep CDN-backed image pointers working on the external host.
+[[redirects]]
+  from = "/__l5e/assets-v1/*"
+  to = "https://id-preview--44f4a9b9-6e42-4586-9a49-130cbaa30f99.lovable.app/__l5e/assets-v1/:splat"
+  status = 200
+  force = true
